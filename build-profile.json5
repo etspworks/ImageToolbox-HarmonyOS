@@ -1,0 +1,48 @@
+{
+  "app": {
+    // Signing material is intentionally absent. Open the project in DevEco Studio and use
+    // File > Project Structure > Signing Configs to generate your own signingConfigs block,
+    // or build unsigned with:
+    //   hvigorw --mode module -p product=default -p buildMode=release assembleHap
+    "signingConfigs": [],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "6.1.1(24)",
+        "runtimeOS": "HarmonyOS",
+        // Required so hvigor 6.x can link a bytecode HAR (e.g. a native-library
+        // port dependency); harmless for apps without one. Needs compatibleSdkVersion
+        // >= 5.0.0(12), pinned above.
+        "buildOption": {
+          "strictMode": {
+            "useNormalizedOHMUrl": true
+          }
+        },
+        "targetSdkVersion": "6.1.1(24)"
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug"
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

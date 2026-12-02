@@ -1,0 +1,30 @@
+{
+  // The source's own file types (core/domain Constants.kt BACKUP_FILE_EXT / TEMPLATE_EXT, HandleDeeplinks ".itp"):
+  // declared so the Files app offers Image Toolbox for them (AndroidManifest VIEW intent filters).
+  "UniformDataTypeDeclarations": [
+    {
+      "TypeId": "com.dtse.hmosmigrator.backup",
+      "BelongingToTypes": ["general.file", "general.object"],
+      "FilenameExtensions": [".imtbx_backup"],
+      "MIMETypes": [],
+      "Description": "Image Toolbox settings backup",
+      "ReferenceURL": ""
+    },
+    {
+      "TypeId": "com.dtse.hmosmigrator.template",
+      "BelongingToTypes": ["general.file", "general.object"],
+      "FilenameExtensions": [".imtbx_template"],
+      "MIMETypes": [],
+      "Description": "Image Toolbox filter template",
+      "ReferenceURL": ""
+    },
+    {
+      "TypeId": "com.dtse.hmosmigrator.markup-project",
+      "BelongingToTypes": ["general.file", "general.object"],
+      "FilenameExtensions": [".itp"],
+      "MIMETypes": [],
+      "Description": "Image Toolbox markup layers project",
+      "ReferenceURL": ""
+    }
+  ]
+}

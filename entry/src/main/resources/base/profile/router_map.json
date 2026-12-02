@@ -1,0 +1,44 @@
+{
+  "routerMap": [
+    {
+      "name": "Tool",
+      "pageSourceFile": "src/main/ets/tools/ToolPage.ets",
+      "buildFunction": "ToolPageBuilder"
+    },
+    {
+      "name": "Settings",
+      "pageSourceFile": "src/main/ets/settings/SettingsPage.ets",
+      "buildFunction": "SettingsPageBuilder"
+    },
+    {
+      "name": "AppLogs",
+      "pageSourceFile": "src/main/ets/settings/AppLogsPage.ets",
+      "buildFunction": "AppLogsPageBuilder"
+    },
+    {
+      "name": "UsageStatistics",
+      "pageSourceFile": "src/main/ets/settings/UsageStatisticsPage.ets",
+      "buildFunction": "UsageStatisticsPageBuilder"
+    },
+    {
+      "name": "OpenSourceLicenses",
+      "pageSourceFile": "src/main/ets/settings/LibrariesPage.ets",
+      "buildFunction": "LibrariesPageBuilder"
+    },
+    {
+      "name": "LibraryDetails",
+      "pageSourceFile": "src/main/ets/settings/LibrariesPage.ets",
+      "buildFunction": "LibraryDetailsPageBuilder"
+    },
+    {
+      "name": "Help",
+      "pageSourceFile": "src/main/ets/help/HelpPage.ets",
+      "buildFunction": "HelpPageBuilder"
+    },
+    {
+      "name": "EasterEgg",
+      "pageSourceFile": "src/main/ets/settings/EasterEggPage.ets",
+      "buildFunction": "EasterEggPageBuilder"
+    }
+  ]
+}

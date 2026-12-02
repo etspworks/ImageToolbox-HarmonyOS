@@ -1,0 +1,50 @@
+Image Toolbox for HarmonyOS
+Unofficial HarmonyOS port of Image Toolbox by T8RIN (https://github.com/T8RIN/ImageToolbox),
+based on upstream tag 4.2.0 (commit 4e0c2133e4). Licensed under the Apache License 2.0, the same as
+upstream; LICENSE is the upstream file, unchanged.
+
+  Designed and developed by 2023 T8RIN
+
+Taken from upstream, unchanged in content:
+  Strings and translations, emoji (SVG and Lottie), LUT images, collage frames, icons and the bundled fonts
+  in entry/src/main/resources/rawfile/ come from the upstream repository's assets. Each font keeps the
+  license it was published under.
+
+Third-party software included in this app:
+
+@ohos/lottie 2.0.38 (OpenHarmony TPC lottieArkTS), MIT License
+  Pulled from the ohpm registry at build time. A port of lottie-web, Copyright (c) 2015 Bodymovin
+  (Airbnb), MIT License. Source: https://gitcode.com/CPF-ApplicationTPC/lottieArkTS
+  License text: entry/src/main/resources/rawfile/licenses/mit_lottie.txt
+
+highlight.js 11.11.1 themes (minified CSS), BSD 3-Clause License, Copyright (c) 2006, Ivan Sagalaev
+  Bundled as entry/src/main/resources/rawfile/code-preview/themes/, as upstream bundles them.
+  License text: entry/src/main/resources/rawfile/code-preview/themes/LICENSE
+
+Bouncy Castle Crypto APIs for Java (digest tables), MIT License,
+Copyright (c) 2000-2026 The Legion of the Bouncy Castle Inc. (https://www.bouncycastle.org)
+  entry/src/main/cpp/digests.cpp takes the Tiger S-boxes, the DSTU 7564 (Kupyna) S-boxes, the GOST R 34.11-2012
+  (Streebog) round constants and LPS tables, the Haraka v2 round constants and the GOST 28147-89 "D-A" S-box
+  from BouncyCastle (TigerDigest, DSTU7564Digest, GOST3411_2012Digest, HarakaBase, GOST28147Engine), and its
+  Tiger, DSTU 7564, GOST R 34.11-94, GOST R 34.11-2012 and Haraka digests follow BouncyCastle's digests.
+  License text:
+    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+    associated documentation files (the "Software"), to deal in the Software without restriction, including
+    without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+    following conditions:
+    The above copyright notice and this permission notice shall be included in all copies or substantial
+    portions of the Software.
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+    LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+    EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+    IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+    USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+The native library libitbnative.so (entry/src/main/cpp) was written for this port. Its codecs and digests
+(LZMA/LZMA2/XZ, LZ4, BZIP2, ZSTD, Brotli, PPMd, RAR, AES, BLAKE, SHA-3 and others) are implemented from the
+published format specifications; apart from the BouncyCastle digest tables above, it bundles no third-party
+code.
+
+HarmonyOS system kits used at runtime (Core Vision Kit, Image Kit, Share Kit and others) are part of
+HarmonyOS and are not bundled.

@@ -1,0 +1,3 @@
+# GitHub language stats: rawfile holds upstream assets read as data at runtime (icons and collage frames in Kotlin source form); ArkTS is counted as TypeScript
+entry/src/main/resources/rawfile/** linguist-vendored
+*.ets linguist-language=TypeScript
