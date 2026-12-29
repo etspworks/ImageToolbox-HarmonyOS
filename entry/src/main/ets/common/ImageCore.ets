@@ -210,9 +210,9 @@ export async function loadImage(uri: string): Promise<LoadedImage> {
   res.uri = uri;
   res.name = fileNameOf(uri);
   res.ext = extOf(res.name);
-  const file = fs.openSync(uri, fs.OpenMode.READ_ONLY);
+  const file: fs.File = await fs.open(uri, fs.OpenMode.READ_ONLY);
   try {
-    res.size = fs.statSync(file.fd).size;
+    res.size = (await fs.stat(file.fd)).size;
     const src = image.createImageSource(file.fd);
     if (src === undefined || src === null) {
       throw new DecodeFailure();
@@ -234,7 +234,7 @@ export async function loadImage(uri: string): Promise<LoadedImage> {
     }
     await src.release();
   } finally {
-    fs.closeSync(file);
+    await fs.close(file);
   }
   return res;
 }

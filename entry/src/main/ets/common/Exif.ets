@@ -24,24 +24,17 @@ export class ExifTag {
 
 // all MetadataTag entries (in their order) that the image has
 export async function readExif(uri: string): Promise<ExifTag[]> {
-  const f = fs.openSync(uri, fs.OpenMode.READ_ONLY);
-  const src = image.createImageSource(f.fd);
-  const res: ExifTag[] = [];
-  for (const k of METADATA_TAGS) {
+  const f: fs.File = await fs.open(uri, fs.OpenMode.READ_ONLY);
+  try {
+    const src: image.ImageSource = image.createImageSource(f.fd);
     try {
-      const v = await src.getImageProperty(k as image.PropertyKey);
-      if (v && v.length > 0) {
-        const t = new ExifTag();
-        t.key = k;
-        t.value = v;
-        res.push(t);
-      }
-    } catch (e) {
+      return await readTags(src, METADATA_TAGS);
+    } finally {
+      await src.release();
     }
+  } finally {
+    await fs.close(f);
   }
-  await src.release();
-  fs.closeSync(f);
-  return res;
 }
 
 // "Keep EXIF": writes the original tags into freshly encoded data (size/orientation tags are not copied

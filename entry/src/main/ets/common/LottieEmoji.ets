@@ -38,16 +38,16 @@ export function hasAnimation(svgPath: string): boolean {
   return lottiePathFor(svgPath) !== undefined;
 }
 
-function findJson(dir: string): string | undefined {
+async function findJson(dir: string): Promise<string | undefined> {
   const anim = dir + '/animations';
   try {
-    if (fs.accessSync(anim)) {
-      const list = fs.listFileSync(anim).filter((f: string) => f.endsWith('.json'));
+    if (await fs.access(anim)) {
+      const list: string[] = (await fs.listFile(anim)).filter((f: string) => f.endsWith('.json'));
       if (list.length > 0) {
         return anim + '/' + list[0];
       }
     }
-    const list = fs.listFileSync(dir).filter((f: string) => f.endsWith('.json') && f !== 'manifest.json');
+    const list: string[] = (await fs.listFile(dir)).filter((f: string) => f.endsWith('.json') && f !== 'manifest.json');
     return list.length > 0 ? dir + '/' + list[0] : undefined;
   } catch (e) {
     return undefined;
@@ -62,26 +62,27 @@ async function extract(lottiePath: string): Promise<string | undefined> {
   const base = ctx.cacheDir + '/emoji_lottie';
   const zipFile = `${base}/${key}.zip`;
   const outDir = `${base}/${key}`;
-  if (!fs.accessSync(base)) {
-    fs.mkdirSync(base, true);
-  }
-  let jsonFile = fs.accessSync(outDir) ? findJson(outDir) : undefined;
+  const exists: boolean = await fs.access(outDir);
+  let jsonFile: string | undefined = exists ? await findJson(outDir) : undefined;
   if (jsonFile === undefined) {
-    const bytes = ctx.resourceManager.getRawFileContentSync(lottiePath);
-    const f = fs.openSync(zipFile, fs.OpenMode.CREATE | fs.OpenMode.TRUNC | fs.OpenMode.WRITE_ONLY);
-    fs.writeSync(f.fd, bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
-    fs.closeSync(f);
-    if (!fs.accessSync(outDir)) {
-      fs.mkdirSync(outDir, true);
+    const bytes: Uint8Array = await ctx.resourceManager.getRawFileContent(lottiePath);
+    if (!exists) {
+      await fs.mkdir(outDir, true);
+    }
+    const f: fs.File = await fs.open(zipFile, fs.OpenMode.CREATE | fs.OpenMode.TRUNC | fs.OpenMode.WRITE_ONLY);
+    try {
+      await fs.write(f.fd, bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+    } finally {
+      await fs.close(f);
     }
     await zlib.decompressFile(zipFile, outDir, {});
-    fs.unlinkSync(zipFile);
-    jsonFile = findJson(outDir);
+    await fs.unlink(zipFile);
+    jsonFile = await findJson(outDir);
   }
   if (jsonFile === undefined) {
     return undefined;
   }
-  return fs.readTextSync(jsonFile);
+  return fs.readText(jsonFile);
 }
 
 // the animation's JSON text (parse a fresh copy per player: lottie changes the data it is given)
